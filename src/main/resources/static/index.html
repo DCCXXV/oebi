@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>oebi</title>
+    <style>
+        @font-face {
+            src: url("./font/dos-vga-9x16.otf.woff2") format("woff2");
+            font-family: "dosvga";
+        }
+
+        :root {
+            --fg: white;
+            --bg: black;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, pre, textarea {
+            font: inherit;
+            line-height: 1.2;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: "dosvga";
+        }
+
+        textarea {
+            field-sizing: content;
+            resize: none;
+            overflow: hidden;
+            font: inherit;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: inherit;
+            width: 100%;
+            flex: 1;
+            min-width: 0;
+            caret-shape: block;
+            caret-color: var(--fg);
+        }
+
+        pre {
+            font-family: "dosvga";
+        }
+
+        .prompt-line {
+            display: flex;
+        }
+
+        ::selection {
+            background: var(--fg);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body style="padding: 1rem">
+<pre id="output"></pre>
+<div class="prompt-line">
+    <span class="prompt">:>&nbsp;</span>
+    <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="1" type="text" autofocus></textarea>
+</div>
+<script>
+    // https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications
+    const wsUri = "ws://localhost:8080/ws";
+    const websocket = new WebSocket(wsUri);
+
+    websocket.addEventListener("message", (e) => {
+        output.textContent += e.data + "\n";
+    })
+
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (text !== "") {
+                websocket.send(text);
+                output.textContent += ":> " + text + "\n";
+            }
+            input.value = "";
+        }
+    });
+</script>
+</body>
+</html>
