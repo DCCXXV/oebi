@@ -1,4 +1,4 @@
-package net.xolz.oebi.game;
+package net.xolz.oebi.domain;
 
 public class Player {
 

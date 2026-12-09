@@ -1,7 +1,9 @@
 package net.xolz.oebi.net;
 
-import net.xolz.oebi.game.Player;
-import net.xolz.oebi.game.PlayerNumberGenerator;
+import net.xolz.oebi.command.CommandRegistry;
+import net.xolz.oebi.domain.Player;
+import net.xolz.oebi.domain.PlayerNumberGenerator;
+import net.xolz.oebi.domain.World;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
@@ -17,33 +19,33 @@ public class OebiWebSocketHandler extends TextWebSocketHandler {
 
     private final Map<WebSocketSession, Player> players = new ConcurrentHashMap<>();
     private final PlayerNumberGenerator png;
+    private final World world;
+    private final CommandRegistry commandRegistry;
 
-    public OebiWebSocketHandler(PlayerNumberGenerator numberGenerator) {
+    public OebiWebSocketHandler(World world, PlayerNumberGenerator numberGenerator, CommandRegistry commandRegistry) {
         this.png = numberGenerator;
+        this.world = world;
+        this.commandRegistry = commandRegistry;
     }
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws Exception {
         Player newPlayer = new Player(new WebSocketConnectionAdapter(session), png.next());
         players.put(session, newPlayer);
+        world.addPlayer(newPlayer);
         newPlayer.send("Welcome to [ oebi ] !");
     }
 
     @Override
     public void afterConnectionClosed(@NonNull WebSocketSession session, @NonNull CloseStatus status) throws Exception {
-        players.remove(session);
+        Player removedPlayer = players.remove(session);
+
+        if (removedPlayer != null)
+            world.removePlayer(removedPlayer);
     }
 
     @Override
     protected void handleTextMessage(@NonNull WebSocketSession session, TextMessage message) throws Exception {
-        String text = message.getPayload();
-        Player sender = players.get(session);
-        for (Player p : players.values()) {
-            if (p == sender) {
-                p.send("[#" + sender.getNumber() + "] " + "You: " + text);
-            } else {
-                p.send("[#" + sender.getNumber() + "] " + sender.getDescription() + ": " + text);
-            }
-        }
+        commandRegistry.dispatch(players.get(session), message.getPayload());
     }
 }
