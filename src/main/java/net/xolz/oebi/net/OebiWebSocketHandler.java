@@ -33,7 +33,7 @@ public class OebiWebSocketHandler extends TextWebSocketHandler {
         Player newPlayer = new Player(new WebSocketConnectionAdapter(session), png.next());
         players.put(session, newPlayer);
         world.addPlayer(newPlayer);
-        newPlayer.send("Welcome to [ oebi ] !");
+        newPlayer.send("Welcome to [oebi] !");
     }
 
     @Override

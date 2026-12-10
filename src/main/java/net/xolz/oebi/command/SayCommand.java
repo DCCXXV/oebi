@@ -21,13 +21,13 @@ public class SayCommand implements Command {
     @Override
     public void execute(Player sender, String args) {
         if (args.isBlank()) {
-            sender.send("Type your message after \"say\".");
+            sender.sendSystem("Type your message after \"say\".");
             return;
         }
 
         for (Player p : world.getPlayers()) {
             if (p == sender) {
-                p.send("[#" + sender.getNumber() + "] " + "You: " + args);
+                p.send("[#" + sender.getNumber() + "] " + "Me: " + args);
             } else {
                 p.send("[#" + sender.getNumber() + "] " + sender.getDescription() + ": " + args);
             }

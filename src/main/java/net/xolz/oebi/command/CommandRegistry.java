@@ -25,7 +25,11 @@ public class CommandRegistry {
         if (c != null) {
             c.execute(player, args);
         } else {
-            player.send("You cannot do that");
+            player.send("I cannot do that");
         }
+    }
+
+    public List<Command> listCommands() {
+        return commands.values().stream().toList();
     }
 }

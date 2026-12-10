@@ -20,6 +20,10 @@ public class Player {
         conn.send(text);
     }
 
+    public void sendSystem(String text) {
+        conn.send("[oebi]: " + text);
+    }
+
     public String getDescription() {
         return description;
     }
