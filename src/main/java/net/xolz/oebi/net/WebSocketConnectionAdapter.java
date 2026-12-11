@@ -1,6 +1,6 @@
 package net.xolz.oebi.net;
 
-import net.xolz.oebi.domain.Connection;
+import net.xolz.oebi.domain.player.Connection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.socket.TextMessage;

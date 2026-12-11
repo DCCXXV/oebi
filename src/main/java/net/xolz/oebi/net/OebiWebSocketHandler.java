@@ -1,8 +1,8 @@
 package net.xolz.oebi.net;
 
 import net.xolz.oebi.command.CommandRegistry;
-import net.xolz.oebi.domain.Player;
-import net.xolz.oebi.domain.PlayerNumberGenerator;
+import net.xolz.oebi.domain.player.Player;
+import net.xolz.oebi.domain.player.PlayerNumberGenerator;
 import net.xolz.oebi.domain.World;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
@@ -29,8 +29,8 @@ public class OebiWebSocketHandler extends TextWebSocketHandler {
     }
 
     @Override
-    public void afterConnectionEstablished(WebSocketSession session) throws Exception {
-        Player newPlayer = new Player(new WebSocketConnectionAdapter(session), png.next());
+    public void afterConnectionEstablished(@NonNull WebSocketSession session) throws Exception {
+        Player newPlayer = new Player(new WebSocketConnectionAdapter(session), png.next(), world.getStartingRoom());
         players.put(session, newPlayer);
         world.addPlayer(newPlayer);
         newPlayer.send("Welcome to [oebi] !");

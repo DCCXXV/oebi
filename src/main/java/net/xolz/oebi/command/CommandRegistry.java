@@ -1,6 +1,6 @@
 package net.xolz.oebi.command;
 
-import net.xolz.oebi.domain.Player;
+import net.xolz.oebi.domain.player.Player;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

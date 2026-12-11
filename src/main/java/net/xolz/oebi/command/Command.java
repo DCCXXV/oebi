@@ -1,6 +1,6 @@
 package net.xolz.oebi.command;
 
-import net.xolz.oebi.domain.Player;
+import net.xolz.oebi.domain.player.Player;
 
 public interface Command {
     String name();

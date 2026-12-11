@@ -1,4 +1,4 @@
-package net.xolz.oebi.domain;
+package net.xolz.oebi.domain.player;
 
 import org.springframework.stereotype.Component;
 

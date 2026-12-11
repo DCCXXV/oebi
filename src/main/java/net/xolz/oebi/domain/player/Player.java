@@ -1,4 +1,6 @@
-package net.xolz.oebi.domain;
+package net.xolz.oebi.domain.player;
+
+import net.xolz.oebi.domain.room.Room;
 
 public class Player {
 
@@ -6,10 +8,13 @@ public class Player {
     private String description;
     private final long number;
 
-    public Player(Connection session, long number) {
+    private Room currentRoom;
+
+    public Player(Connection session, long number, Room room) {
         this.conn = session;
         this.number = number;
         this.description = generateDescription();
+        this.currentRoom = room;
     }
 
     private String generateDescription() {
@@ -34,5 +39,13 @@ public class Player {
 
     public long getNumber() {
         return number;
+    }
+
+    public Room getRoom() {
+        return currentRoom;
+    }
+
+    public void setRoom(Room room) {
+        this.currentRoom = room;
     }
 }
