@@ -34,6 +34,7 @@ public class OebiWebSocketHandler extends TextWebSocketHandler {
         players.put(session, newPlayer);
         world.addPlayer(newPlayer);
         newPlayer.send("Welcome to [oebi] !");
+        newPlayer.send(newPlayer.getRoom().describeTo(newPlayer));
     }
 
     @Override

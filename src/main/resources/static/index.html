@@ -68,12 +68,20 @@
 </div>
 <script>
     // https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_client_applications
-    const wsUri = "ws://localhost:8080/ws";
+    const wsUri = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
     const websocket = new WebSocket(wsUri);
 
-    websocket.addEventListener("message", (e) => {
-        output.textContent += e.data + "\n";
-    })
+    function print(text) {
+        output.textContent += text + "\n";
+        window.scrollTo(0, document.documentElement.scrollHeight);
+    }
+
+    websocket.addEventListener("message", (e) => print(e.data));
+
+    websocket.addEventListener("close", () => {
+        print("[oebi]: Connection lost. Refresh the page to reconnect.");
+        input.disabled = true;
+    });
 
     input.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey) {
@@ -81,7 +89,7 @@
             const text = input.value.trim();
             if (text !== "") {
                 websocket.send(text);
-                output.textContent += ":> " + text + "\n";
+                print(":> " + text);
             }
             input.value = "";
         }

@@ -29,12 +29,28 @@ public class Room {
         return desc;
     }
 
+    public String describeTo(Player viewer) {
+        StringBuilder text = new StringBuilder(desc);
+        for (Player o : occupants) {
+            if (o != viewer) text.append("\n").append(o.getDescription()).append(" is here.");
+        }
+        return text.toString();
+    }
+
     public void addExit(Exit exit) {
-        exits.put(exit.name(), exit);
+        exits.put(exitKey(exit.name()), exit);
     }
 
     public void removeExit(String exitName) {
-        exits.remove(exitName);
+        exits.remove(exitKey(exitName));
+    }
+
+    public Optional<Exit> findExit(String exitName) {
+        return Optional.ofNullable(exits.get(exitKey(exitName)));
+    }
+
+    private static String exitKey(String exitName) {
+        return exitName.toLowerCase(Locale.ROOT);
     }
 
     public Map<String, Exit> listExits() {

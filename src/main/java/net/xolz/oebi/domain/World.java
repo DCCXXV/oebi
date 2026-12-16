@@ -78,7 +78,7 @@ public class World {
         destination.addOccupant(player);
         destination.notifyOccupants(render(entrance.texts().arrive(), player, entrance), player);
         player.send(render(exit.texts().self(), player, exit));
-        player.send(destination.getDesc());
+        player.send(destination.describeTo(player));
     }
 
     private static String render(String template, Player player, Exit exit) {

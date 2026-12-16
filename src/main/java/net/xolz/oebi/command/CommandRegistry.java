@@ -4,6 +4,7 @@ import net.xolz.oebi.domain.player.Player;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -17,8 +18,11 @@ public class CommandRegistry {
     }
 
     public void dispatch(Player player, String input) {
-        String[] splitInput = input.split(" ", 2);
-        String commandName = splitInput[0];
+        String line = input.replaceAll("[\\p{Cc}\\p{Zl}\\p{Zp}]+", " ").strip();
+        if (line.isEmpty()) return;
+
+        String[] splitInput = line.split("\\s+", 2);
+        String commandName = splitInput[0].toLowerCase(Locale.ROOT);
         String args = (splitInput.length > 1) ? splitInput[1] : "";
 
         Command c = commands.get(commandName);

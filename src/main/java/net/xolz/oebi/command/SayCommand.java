@@ -1,17 +1,10 @@
 package net.xolz.oebi.command;
 
 import net.xolz.oebi.domain.player.Player;
-import net.xolz.oebi.domain.World;
 import org.springframework.stereotype.Component;
 
 @Component
 public class SayCommand implements Command {
-
-    private final World world;
-
-    public SayCommand(World world) {
-        this.world = world;
-    }
 
     @Override
     public String name() {
@@ -25,7 +18,7 @@ public class SayCommand implements Command {
             return;
         }
 
-        for (Player p : world.getPlayers()) {
+        for (Player p : sender.getRoom().listOccupants()) {
             if (p == sender) {
                 p.send("[#" + sender.getNumber() + "] " + "Me: " + args);
             } else {

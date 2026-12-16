@@ -3,10 +3,7 @@ package net.xolz.oebi.command;
 import net.xolz.oebi.domain.World;
 import net.xolz.oebi.domain.player.Player;
 import net.xolz.oebi.domain.room.Exit;
-import net.xolz.oebi.domain.room.Room;
 import org.springframework.stereotype.Component;
-
-import java.util.Map;
 
 @Component
 public class GoCommand implements Command {
@@ -24,9 +21,7 @@ public class GoCommand implements Command {
 
     @Override
     public void execute(Player sender, String args) {
-        Room room = sender.getRoom();
-        Map<String, Exit> exits = room.listExits();
-        Exit exit = exits.get(args);
+        Exit exit = sender.getRoom().findExit(args).orElse(null);
         if (exit != null) {
             world.move(sender, exit);
         } else {

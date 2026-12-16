@@ -16,14 +16,18 @@ public class ExitsCommand implements Command {
 
     @Override
     public void execute(Player sender, String args) {
-        List<Exit> exits = sender.getRoom().listExits().values().stream().toList();
-        if (exits.size() == 1) {
+        List<Exit> exits = sender.getRoom().listExits().values().stream()
+                .filter(exit -> !exit.isHidden())
+                .toList();
+        if (exits.isEmpty()) {
+            sender.send("I cannot see any exits.");
+        } else if (exits.size() == 1) {
             sender.send("I can see one possible exit:");
             sender.send("\t" + exits.getFirst().name());
         } else {
             sender.send("I can see a few possible exits:");
             for (Exit exit : exits) {
-                if (!exit.isHidden()) sender.send("\t" + exit.name());
+                sender.send("\t" + exit.name());
             }
         }
     }
